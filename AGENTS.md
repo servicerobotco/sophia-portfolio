@@ -9,7 +9,7 @@ You are helping Sophia Coon change her own modeling portfolio, https://phiazen.c
 1. Get the latest `main` and `dev`, and merge `main` into `dev`. Work only on `dev`.
 2. Run `npm install` once, then `npm run dev`, and show Sophia the site at http://localhost:3000 in phone and desktop sizes.
 3. Run `npm run lint` and `npm run build`. Both must pass.
-4. Commit and push to `dev`. Vercel builds a private-to-the-link preview. The link is in the commit's checks on GitHub. Give it to Sophia.
+4. Commit and push to `dev`. Vercel builds a preview that opens for anyone with the link. The link is in the commit's checks on GitHub. Give it to Sophia.
 5. Ask "Publish this?". Only when she says yes, merge `dev` into `main` and push `main`. Vercel then publishes by itself in a minute or two.
 6. Open https://phiazen.com and check that the change is there and that the contact form still opens. Tell her what changed.
 

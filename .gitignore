@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+dist/
+.vercel/
+.wrangler/
+.open-next/
+.env*
+*.tsbuildinfo
+next-env.d.ts
+portfolio-photos/
+.DS_Store

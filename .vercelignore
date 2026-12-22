@@ -1,0 +1,10 @@
+portfolio-photos/
+.next/
+dist/
+.wrangler/
+.open-next/
+node_modules/
+tests/
+db/
+worker/
+rejected-specs/

@@ -3,7 +3,7 @@
 ## Sophia: how to change your site
 
 1. Open this project in Claude Code or Codex.
-2. Say what you want, for example "swap the black dress photos for these", and add the original photo files.
+2. Say what you want, for example "swap photo 03 for this one", and add the original photo files.
 3. Look at the preview it shows you.
 4. Say "publish". Your site updates by itself in a minute or two.
 

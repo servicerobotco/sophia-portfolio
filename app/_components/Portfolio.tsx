@@ -30,14 +30,19 @@ const SEQUENCE_STORY_1_SIZES = ["56vw", "31vw", "31vw", "39vw"];
  * the picked source is never narrower than the box.
  */
 const storySizes = (variant: Variant, storyIndex: number, frameIndex: number) => {
-  // Four-up contact sheet; two-up under 720px.
-  if (variant === "contact") return "(max-width: 720px) 48vw, 25vw";
+  // Four-up contact sheet, five-up for the second story; two-up under 720px.
+  if (variant === "contact") {
+    if (storyIndex === 1) return `(max-width: 720px) ${frameIndex === 0 ? "97vw" : "48vw"}, 20vw`;
+    return "(max-width: 720px) 48vw, 25vw";
+  }
   // Two columns, with every third frame from the first bleeding across both.
+  // The second story has five frames, so only its first one bleeds.
+  if (variant === "magazine" && storyIndex === 1) return frameIndex === 0 ? "97vw" : "48vw";
   if (variant === "magazine") return frameIndex % 3 === 0 ? "97vw" : "48vw";
   // Twelve-column offset grid spanning 7 / 4 / 4 / 5 columns; half width on mobile.
   if (storyIndex === 0) return `(max-width: 720px) 47vw, ${SEQUENCE_STORY_1_SIZES[frameIndex] ?? "39vw"}`;
-  // Three-up strip whose third frame spans two columns; one column on mobile.
-  if (storyIndex === 1) return `(max-width: 720px) calc(100vw - 32px), ${frameIndex === 2 ? "64vw" : "32vw"}`;
+  // Two large frames, then three smaller ones; one column on mobile.
+  if (storyIndex === 1) return `(max-width: 720px) calc(100vw - 32px), ${frameIndex < 2 ? "49vw" : "33vw"}`;
   // 1.15fr / .85fr pair — odd frames take the wide column; one column on mobile.
   return `(max-width: 720px) calc(100vw - 32px), ${frameIndex % 2 === 0 ? "54vw" : "40vw"}`;
 };
@@ -57,10 +62,11 @@ export const stories: Shot[][] = [
     shot("natural-04", 1800, 1200, "Sophia Coon seated on a park bench, chin resting on her hand, palms behind her"),
   ],
   [
-    shot("line-01", 1200, 1800, "Sophia Coon in a black dress with red graphic piping, leaning against a metal railing"),
-    shot("line-02", 1200, 1800, "Sophia Coon crouching in the striped shadow cast by a fence"),
-    shot("line-03-new", 1800, 1200, "Close beauty portrait of Sophia Coon in a black dress with red piping, one arm raised"),
-    shot("line-04", 1200, 1800, "Sophia Coon seated on stone steps, looking off camera"),
+    shot("sea-01", 1600, 2399, "Sophia Coon smiling by the sea in a burgundy halter top and white skirt, holding sunglasses"),
+    shot("sea-02", 1600, 2399, "Sophia Coon in a burgundy halter top and white skirt against a clear blue sky, one hand in her hair"),
+    shot("sea-03", 1600, 2399, "Sophia Coon in a burgundy halter top with both arms raised, harbor behind her"),
+    shot("sea-04", 1600, 2399, "Close portrait of Sophia Coon looking over her shoulder in low sunlight"),
+    shot("sea-05", 1600, 2399, "Close portrait of Sophia Coon framed by her raised arms, hair across her face"),
   ],
   [
     shot("after-02", 1800, 1350, "Sophia Coon reclining on a green tennis court in late afternoon light"),
@@ -70,8 +76,8 @@ export const stories: Shot[][] = [
 
 /** The contact sheet opens on the grid itself, so it deliberately has no hero frame. */
 const heroes: Record<Variant, Shot | null> = {
-  sequence: shot("natural-01", 1200, 1800, "Sophia Coon in a navy tank top and jeans, one arm raised, against a sunlit ochre wall"),
-  magazine: shot("hero-magazine", 1200, 1800, "Sophia Coon in a black dress with red graphic piping, hard afternoon shadow across the frame"),
+  sequence: shot("headshot-01", 1600, 2399, "Close portrait of Sophia Coon facing the camera in golden light, wearing layered gold necklaces"),
+  magazine: shot("headshot-01", 1600, 2399, "Close portrait of Sophia Coon facing the camera in golden light, wearing layered gold necklaces"),
   contact: null,
 };
 

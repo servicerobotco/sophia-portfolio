@@ -28,12 +28,6 @@ If Vercel shows "Blocked" or an error, read the message, fix what you can, and e
 - Only resize and crop. Never retouch, filter, restage or AI-generate a photo of her, and never crop off her face.
 - `/sequence`, `/magazine` and `/contact-sheet` use the same photo list. The `/magazine` opening photo is set separately in `heroes`.
 
-## First job: replace the black dress photos
-
-- Remove `line-01`, `line-02`, `line-03-new` and `line-04` (numbers 06 to 09 on the page) and put Sophia's new photos in that section.
-- `hero-magazine` also shows the black dress. It is the opening photo of `/magazine`, so replace it too.
-- Delete the old files from `public/photos`, with their `-480` and `-900` copies, once nothing uses them.
-
 ## Rules
 
 - This repository is public. Never put passwords, keys, private contact details or photos Sophia does not want public in it. A deleted photo stays visible in the history.

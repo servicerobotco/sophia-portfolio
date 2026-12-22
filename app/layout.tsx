@@ -16,9 +16,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/photos/natural-01.webp",
-        width: 1200,
-        height: 1800,
+        url: "/photos/headshot-01.webp",
+        width: 1600,
+        height: 2399,
         alt: "Sophia Coon",
       },
     ],
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Sophia Coon — Model Portfolio",
     description: "The modeling portfolio of Sophia Coon.",
-    images: ["/photos/natural-01.webp"],
+    images: ["/photos/headshot-01.webp"],
   },
   icons: {
     icon: "/favicon.png",
